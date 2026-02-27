@@ -1,350 +1,383 @@
-# Prozessdefinition (Phase 1 – ClickUp)
-
-Dieses Dokument beschreibt, wie Bedarfe auf der Baustelle künftig als Aufgaben in ClickUp erfasst und abgewickelt werden.
-
-**Ziel:** Jeder weiß jederzeit:
-
-* Was wird gebraucht?
-* Wer kümmert sich darum?
-* Welchen Status hat es?
-* Wie viel ist noch offen?
-* Ist die Aufgabe erledigt oder hinfällig?
+# ClickUp Baulogistik – Prozessdefinition Phase 1
 
 ---
 
-## 1. Grundbegriffe
+# 1. SYSTEMLOGIK – WIE FUNKTIONIERT DAS SYSTEM?
 
-### Aufgabe
+## 1.1 Grundprinzip
 
-Eine Aufgabe ist eine konkrete Anforderung nach Material oder Leistung für eine Baustelle.
+**Eine Aufgabe = ein ClickUp-Task**
+Eine Aufgabe beschreibt einen konkreten Material- oder Leistungsbedarf für eine Baustelle.
 
-**Grundregel:**
+Es werden keine separaten Tasks erstellt für:
 
-> Eine Aufgabe = ein ClickUp-Task
+* Lager
+* Einkauf
+* Umlagerungen
 
-* Kein eigener Task für Lager oder externe Bestellung
-
----
-
-### Mehrere Positionen innerhalb einer Aufgabe
-
-Eine Aufgabe kann mehrere Materialpositionen enthalten.
-
-**Beispiel:**
-
-* 30 Stk AQ60
-* 20 Stk AQ82
-* 5 t Bewehrung
-
-Diese Positionen gehören fachlich zu einer Aufgabe (z. B. „Bewehrung EG H60“).
-
-**Wichtig:**
-
-* Positionen sind Teil der Aufgabe
-* Die Gesamtsteuerung (Status, Geliefert, Offen) erfolgt immer auf Ebene der Hauptaufgabe
+Alles läuft in einem Task.
 
 ---
 
-### Umgang mit Subtasks
+## 1.2 Pflichtinformationen je Aufgabe
 
-Subtasks dürfen in Phase 1 frei verwendet werden, wenn dies der Übersicht dient oder einzelne Materialpositionen separat nachverfolgt werden sollen.
+Jede Aufgabe enthält folgende Kerninformationen:
 
-**Typische Anwendungsfälle:**
+**Vom Polier beim Anlegen festgelegt:**
 
-* Schalung mit mehreren Elementtypen
-* Bewehrung mit unterschiedlichen Positionen
-* Teillieferungen einzelner Komponenten
-
-**Dabei gilt:**
-
-* Subtasks können eigene Status haben
-* Subtasks können eigene Mengen enthalten
-* Die Hauptaufgabe dient als übergeordnete Klammer und Übersicht
-
-Die Hauptaufgabe muss nicht zwingend jede Detailbewegung logisch widerspiegeln.
-Sie dient der Gesamttransparenz und Koordination.
-
----
-
-## 2. Start einer Aufgabe
-
-### Auslöser
-
-Eine Aufgabe entsteht, wenn der Polier feststellt:
-
-* Material wird benötigt
-* Der aktuelle Bestand reicht nicht
-* Ohne Nachschub droht Verzögerung oder Stillstand
-
----
-
-### Erstellung
-
-Der Polier erstellt in der passenden Baustellen-Liste eine Aufgabe mit:
-
-* Klarem Titel (Material + Menge)
-* Gesamtmenge + Einheit
-* Gewünschtem Liefertermin
-* Dringlichkeit (Normal / Dringend / Sehr dringend)
-
-Die Baustelle ist bereits durch die Liste definiert.
-
-**Status beim Anlegen:** Angefordert
-
----
-
-## 3. Fachlich erforderliche Informationsfelder
-
-Für jede Aufgabe sind fachlich folgende Informationen relevant:
-
-### Pflichtinformationen
-
-* Materialbezeichnung (Titel der Aufgabe)
+* Materialbezeichnung (Titel)
 * Gesamtmenge + Einheit
 * Gewünschter Liefertermin
-* Dringlichkeit / Priorität
-* Status (Verantwortungsphase)
-* Verantwortliche Rolle (wird automatisch aus dem Status abgeleitet)
+* Dringlichkeit (Standard: „Normal“, bei Bedarf „Dringend“ oder „Sehr dringend“)
 
-**Grundsatz zur Verantwortlichkeit:**
-Die verantwortliche Rolle ergibt sich fachlich aus dem aktuellen Status.
+Diese vier Angaben werden ausschließlich vom Polier definiert und bilden die fachliche Grundlage der Aufgabe.
 
-**Beispiele:**
+**Systemseitig automatisch gesetzt beim Anlegen:**
 
-* Status „Bauleiter prüfen" → Verantwortlich: Bauleiter
-* Status „Dispo organisieren" → Verantwortlich: Dispo
-* Status „Lager prüfen" → Verantwortlich: Lager
-
-Die konkrete technische Automatisierung dieser Zuordnung ist Teil der ClickUp-Umsetzung und wird separat definiert.
-
----
-
-### Ergänzende Informationen
-
-* Tatsächliches Lieferdatum (bei Lieferung)
-* Herkunft der Lieferung (Extern / Lager / andere Baustelle)
-
----
-
-### Systemseitig automatisch vorhanden
-
+* Status = 🔷 **ANGEFORDERT**
 * Ersteller
 * Erstellungsdatum
 * Kommentare
 
-Die konkrete technische Umsetzung dieser Informationen als Spalten / Custom Fields in ClickUp ist **nicht Teil der Prozessdefinition** und wird im Dokument `08_clickup_struktur.md` beschrieben.
+Der Status startet immer auf 🔷 **ANGEFORDERT** und wird im weiteren Verlauf nacheinander von folgenden Rollen bearbeitet und weitergesetzt:
+
+Bauleiter → Dispo → Lager / Einkauf → am Ende wieder Polier.
+
+Die verantwortliche Rolle ergibt sich immer aus dem aktuellen Status.
+
+Ergänzend möglich:
+
+* Geliefert
+* Offen
+* Herkunft (Extern / Lager / andere Baustelle)
+* Tatsächliches Lieferdatum
+* Custom Field: **Lagerstatus** (wird im Status 🔷 **LAGER PRÜFEN** vom Lager gepflegt)
+
+Definition Custom Field „Lagerstatus“:
+
+* Verfügbar
+* Teilverfügbar
+* Nicht verfügbar
+* Umlagern
+
+Bei Auswahl „Umlagern“ dokumentiert das Lager im Kommentar verbindlich:
+
+* Von welchem Lagerplatz / welcher Baustelle
+* Geplantes Transportdatum
 
 ---
 
-## 4. Änderung einer bestehenden Aufgabe
+## 1.3 Subtasks (optional)
 
-Eine bestehende Aufgabe darf angepasst werden, wenn sich der Bedarf ändert.
+Subtasks dürfen verwendet werden, wenn:
 
-### Typische Fälle
+* mehrere Positionen separat nachverfolgt werden sollen
+* Teillieferungen getrennt dokumentiert werden sollen
+* komplexe Anforderungen (z. B. Schalung / Bewehrung) bestehen
 
-* Menge erhöht oder reduziert sich
-* Positionen werden ergänzt oder gestrichen
-* Liefertermin ändert sich
-
-### Regeln
-
-* Änderungen erfolgen innerhalb derselben Aufgabe (kein neuer Task)
-* Folgende Felder werden bei Bedarf angepasst:
-
-  * Gesamtmenge (bei Mengenänderung)
-  * Positionen in der Beschreibung
-  * Gewünschter Liefertermin
-  * Dringlichkeit
-* Die aktualisierten Werte ersetzen die bisherige Planung
-* Bei externer Bestellung informiert die Dispo bzw. der Einkauf aktiv über die Änderung
-* Wesentliche Änderungen werden im Kommentar kurz dokumentiert
-
-**Ziel:** Vermeidung von Doppelaufgaben und klare Nachvollziehbarkeit von Anpassungen.
+Die Hauptaufgabe bleibt die Steuerungsebene.
 
 ---
 
-## 5. Ablauf / Lebenszyklus
+# 2. WORKFLOW – WER MACHT WAS?
 
-Die Status bilden in Phase 1 die jeweils verantwortliche Rolle ab.
-Ein Status bedeutet: Diese Stelle ist aktuell am Zug.
+Der Status zeigt immer an, welche Rolle aktuell verantwortlich ist.
 
-Der Status wird grundsätzlich von der Rolle gesetzt, die mit ihrer Bearbeitung beginnt oder sie abschließt.
-
----
-
-### Angefordert (Polier)
-
-Polier legt Aufgabe an.
-Status bleibt auf „Angefordert“, bis der Bauleiter die Aufgabe aktiv übernimmt und den Status auf „Bauleiter prüfen“ setzt. Eine direkte Übernahme durch Dispo ist nur zulässig, wenn keine Bauleiter-Prüfung erforderlich ist.
+Ein Statuswechsel bedeutet: Verantwortung wechselt.
 
 ---
 
-### Klärung offen / Rückfrage
+# 👷 POLIER – Startpunkt
 
-Es besteht eine offene Frage (z. B. Menge unklar, Planung fehlt, Budget ungeklärt).
-Berechtigt zum Setzen dieses Status sind: Bauleiter, Dispo oder Einkauf.
+## Wann wird eine Aufgabe erstellt?
 
-Nach Klärung wird der vorherige Bearbeitungsstatus wieder aufgenommen.
+Wenn:
 
----
+* Material fehlt
+* Bestand nicht ausreicht
+* Ohne Nachschub Verzögerung droht
 
-### Bauleiter prüfen
+## Was trägt der Polier ein?
 
-Bauleiter setzt den Status auf „Bauleiter prüfen“, sobald er die Aufgabe bearbeitet.
-Nach Freigabe setzt er den Status auf „Dispo organisieren“.
+* Klarer Titel (Material + Menge)
+* Gesamtmenge + Einheit
+* Liefertermin
+* Dringlichkeit
 
----
+## Status beim Anlegen
 
-### Dispo organisieren
+Wird automatisch auf 🔷 **ANGEFORDERT** gesetzt.
 
-Dispo entscheidet über den weiteren Weg:
-
-* Prüfung durch Lager notwendig → Status „Lager prüfen"
-* Direkt externe Bestellung → Status „Einkauf bestellen"
-
----
-
-### Lager prüfen
-
-Lager prüft interne Verfügbarkeit oder Umlagerung.
-Rückmeldung erfolgt an Dispo.
-
-Dispo setzt anschließend den nächsten Status (z. B. „Unterwegs“ oder „Einkauf bestellen“).
+Danach wartet der Polier.
 
 ---
 
-### Einkauf bestellen (falls nötig)
+# 🏗 BAULEITER – Prüfung & Freigabe
 
-Einkauf löst externe Bestellung aus.
-Nach Bestellbestätigung wird der Status auf „Unterwegs“ gesetzt.
+## Status: 🔷 **BAULEITER PRÜFEN**
 
----
+Bauleiter prüft:
 
-### Unterwegs
+* fachliche Notwendigkeit
+* Mengenplausibilität
+* Termin
+* Budget (falls relevant)
 
-Lieferung ist terminiert oder auf dem Weg zur Baustelle.
+Der Bauleiter trägt die vollständige Entscheidungsverantwortung für den weiteren Beschaffungsweg.
 
----
+Er entscheidet verbindlich:
 
-### Geliefert (Baustelle prüfen)
+* Interne Lösung über Lager
+* Externe Bestellung über Einkauf
 
-Ware ist angekommen.
-Der Polier setzt den Status auf „Geliefert“ nach Prüfung der Lieferung.
+Nach seiner fachlichen Prüfung legt der Bauleiter den weiteren Ablauf fest und setzt – je nach Entscheidung – den Status auf 🔷 **DISPO ORGANISIEREN** oder direkt auf 🔷 **EINKAUF BESTELLEN**.
 
----
+Setzt der Bauleiter direkt auf 🔷 **EINKAUF BESTELLEN**, erfolgt die Bestellung durch den Einkauf.
+Der Einkauf stimmt sich anschließend mit der Dispo ab, wann die Ware auf die Baustelle geliefert bzw. disponiert wird.
 
-### Abgeschlossen
+Mögliche alternative Entscheidung:
 
-Kein weiterer Handlungsbedarf besteht.
-
----
-
-### Hinfällig
-
-Aufgabe wird nicht mehr benötigt.
+* Rückfrage → Status 🔷 **KLÄRUNG OFFEN**
 
 ---
 
-## 6. Definition des Status „Unterwegs“
+# 🚛 DISPO – Organisationsverantwortung
 
-Der Status „Unterwegs“ wird gesetzt, wenn eine Lieferung verbindlich angekündigt oder bereits auf dem Weg zur Baustelle ist.
+## Status: 🔷 **DISPO ORGANISIEREN**
 
-Er darf gesetzt werden, wenn:
+Die Entscheidung über den Beschaffungsweg trifft der Bauleiter.
 
-* Eine externe Bestellung bestätigt wurde und ein Liefertermin vorliegt
-* Ein interner Transport organisiert und terminiert ist
+Nach Freigabe durch den Bauleiter organisiert die Dispo ausschließlich die operative Umsetzung.
 
-**„Unterwegs“ bedeutet:**
+Die Dispo setzt entsprechend der Bauleiter-Entscheidung:
 
-* Die Organisation ist abgeschlossen
-* Die Verantwortung liegt bis zur Ankunft beim Transport bzw. Lieferanten
-
-Der Status wird in der Regel von Dispo oder Einkauf gesetzt.
+* Bei interner Lösung → Status 🔷 **LAGER PRÜFEN**
 
 ---
 
-## 7. Umgang mit Teillieferungen
+# 🏬 LAGER – Interne Verfügbarkeit
 
-### Felder in ClickUp
+## Status: 🔷 **LAGER PRÜFEN**
+
+Lager:
+
+* prüft Bestand
+* setzt das Custom Field **Lagerstatus**
+* organisiert bei Bedarf Umlagerung
+* dokumentiert Details zur Umlagerung im Kommentar (Herkunft + Termin)
+
+Das Custom Field „Lagerstatus“ ist verpflichtend zu pflegen, solange der Status 🔷 **LAGER PRÜFEN** aktiv ist.
+
+Rückmeldung an Dispo:
+
+Das Lager meldet im Task (Kommentar) zurück:
+
+* ob **wir intern liefern** (eigener Transport)
+* oder ob **extern geliefert wird** (Lieferant/Frächter)
+* welchen Termin es dazu gibt bzw. wann er realistisch ist
+
+Danach setzt Dispo – **wenn wir intern liefern und der Termin fix ist** – den Status auf **🔷 **UNTERWEGS****.
+
+Wenn extern geliefert wird und eine Bestellung nötig ist, setzt Dispo (in Abstimmung mit Bauleiter) den Status auf **🔷 **EINKAUF BESTELLEN****.
+
+---
+
+# 🛒 EINKAUF – Externe Bestellung
+
+## Status: 🔷 **EINKAUF BESTELLEN**
+
+Einkauf:
+
+* löst Bestellung aus
+* erhält Bestätigung
+* stimmt sich mit Dispo ab, wann die Ware disponiert bzw. ausgeliefert wird
+
+Liefertermin-Logik:
+
+* Wenn **wir intern liefern**, setzt die Dispo den Liefertermin und später den Status **🔷 **UNTERWEGS****.
+* Wenn **der Händler direkt auf die Baustelle liefert**, setzt der Einkauf – in Abstimmung mit dem Polier – den Liefertermin und anschließend den Status **🔷 **UNTERWEGS****.
+
+---
+
+# 🚚 🔷 **UNTERWEGS**
+
+Bedeutung:
+
+* Lieferung ist terminiert oder auf dem Weg
+* Organisation abgeschlossen
+* Verantwortung liegt bis zur Ankunft beim Transport / Lieferanten
+
+Gesetzt durch:
+
+* **Dispo**, wenn wir intern liefern und der Termin fix ist
+* **Einkauf**, wenn extern bestellt wurde und die Bestätigung inkl. Liefertermin vorliegt
+
+---
+
+# 📦 🔷 **GELIEFERT**
+
+Polier prüft:
+
+* Menge
+* Qualität
+* Vollständigkeit
+
+Danach:
+
+→ Status 🔷 **GELIEFERT**
+
+Wenn kein weiterer Handlungsbedarf besteht:
+
+→ 🔷 **ABGESCHLOSSEN**
+
+---
+
+# ❌ 🔷 **HINFÄLLIG**
+
+Eine Aufgabe wird auf 🔷 **HINFÄLLIG** gesetzt, wenn:
+
+* Material nicht mehr benötigt wird
+* Aufgabe doppelt angelegt wurde
+
+Berechtigt:
+
+* Polier
+* Bauleiter
+
+---
+
+# 3. SONDERREGELN
+
+## 3.1 Teillieferungen
+
+Felder:
 
 * Gesamtmenge
 * Geliefert
 * Offen (Gesamtmenge – Geliefert)
 
-**Regel:**
+Regel:
+
 Teillieferung = Feld „Geliefert“ erhöhen.
 
-Solange „Offen“ größer als 0 ist, bleibt die Aufgabe aktiv.
+Solange „Offen“ > 0 ist, bleibt die Aufgabe aktiv.
 
-Hinweis:
-Die Mengen dienen in Phase 1 ausschließlich der Übersicht und Orientierung – nicht einer buchhalterisch exakten Bestandsführung.
-
----
-
-## 8. Wann ist eine Aufgabe abgeschlossen?
-
-Eine Aufgabe gilt als abgeschlossen, wenn:
-
-* Die Lieferung erfolgt ist
-* Oder keine weitere Aktivität notwendig ist
-
-Eine vollständige rechnerische Übereinstimmung zwischen „Gesamtmenge“ und „Geliefert“ ist in Phase 1 nicht zwingend Voraussetzung.
-
-**Entscheidend ist:** Es besteht kein offener Handlungsbedarf mehr.
+Die Mengen dienen der Übersicht – nicht der buchhalterischen Bestandsführung.
 
 ---
 
-## 9. Wann ist eine Aufgabe hinfällig?
+## 3.2 Terminüberschreitung
 
-Eine Aufgabe ist hinfällig, wenn:
+Wenn der gewünschte Liefertermin überschritten wird und die Aufgabe nicht auf 🔷 **GELIEFERT** oder 🔷 **ABGESCHLOSSEN** steht:
 
-* Material nicht mehr benötigt wird
-* Sie doppelt angelegt wurde
+Die aktuell verantwortliche Rolle prüft:
 
-**Berechtigt:**
+* Ursache der Verzögerung
+* neuen Liefertermin
+* Informationsbedarf an Bauleiter
 
-* Polier
-* Bauleiter
-
-Kommentar optional.
+Ziel: Keine hängenden Aufgaben.
 
 ---
 
-## 10. Umgang mit Terminüberschreitung
+## 3.3 Umlaufmaterial
 
-Wenn der gewünschte Liefertermin überschritten wird und die Aufgabe nicht auf „Geliefert“ oder „Abgeschlossen“ steht, besteht Prüfbedarf.
-
-**Regel:**
-
-* Die aktuell verantwortliche Rolle prüft den Status der Aufgabe
-* Ursache der Verzögerung wird geklärt (z. B. Lieferant, interne Organisation, fehlende Freigabe)
-* Der Liefertermin wird bei Bedarf angepasst
-* Bei wesentlichen Verzögerungen erfolgt kurze Information an Bauleiter
-
-**Ziel:** Vermeidung von „hängenden“ Aufgaben und transparente Terminsteuerung ohne formale Eskalationskette.
-
----
-
-## 11. Umgang mit Umlaufmaterial (z. B. Schalung)
-
-Umlaufmaterial wird in Phase 1 bewusst grob geführt.
-
-* Umlagerungen werden als normale Aufgabe erfasst
+* Wird als normale Aufgabe erfasst
 * Keine exakte Bestandsbuchhaltung
-* Mengen dienen der Orientierung
-
-**Ziel:** Transparenz statt Perfektion.
+* Fokus auf Transparenz
 
 ---
 
-## 12. Prinzip
+# 4. KOMPAKTÜBERSICHT JE ROLLE
 
-In Phase 1 bleibt das System bewusst einfach:
+## 👷 Polier
+
+* Bedarf erkennen
+* Task anlegen
+* Lieferung prüfen
+* 🔷 **GELIEFERT** setzen
+
+## 🏗 Bauleiter
+
+* Bedarf prüfen
+* Beschaffungsweg festlegen (intern oder extern)
+* Status 🔷 **DISPO ORGANISIEREN** setzen
+* Bei Unklarheiten → 🔷 **KLÄRUNG OFFEN**
+
+## 🚛 Dispo
+
+* Umsetzung der Bauleiter-Entscheidung organisieren
+* Bei interner Lieferung: Transporttermin festlegen
+* Bei externer Bestellung: Termin mit Einkauf abstimmen
+* **🔷 **UNTERWEGS**** setzen (nur bei interner Lieferung mit fixem Termin)
+
+## 🏬 Lager
+
+* Bestand prüfen
+* Umlagerung organisieren
+* Rückmeldung geben
+
+## 🛒 Einkauf
+
+* Extern bestellen
+* Liefertermin sichern
+* 🔷 **UNTERWEGS** setzen
+
+---
+
+# 5. PRINZIP PHASE 1
 
 * Klare Status
+* Klare Verantwortlichkeit
 * Klare Mengenfelder
 * Keine unnötige Bürokratie
 
-> Transparenz- und Koordinationssystem für die Baustelle.
+Ziel: Transparenz- und Koordinationssystem für die Baustelle – kein Lager- oder Buchhaltungssystem.
 
-Es dient der Übersicht und Abstimmung – nicht als Lager- oder Buchhaltungssystem.
+---
+
+# 6. MINI-FLUSSDIAGRAMM – PROZESSÜBERSICHT
+
+```
+[POLIER]
+    ↓
+🔷 **ANGEFORDERT**
+    ↓
+🔷 **BAULEITER PRÜFEN**
+    ↓
+┌───────────────────────────────────┐
+│ ENTSCHEIDUNG BAULEITER           │
+└───────────────────────────────────┘
+        ↓                    ↓
+   INTERN                EXTERN
+        ↓                    ↓
+🔷 **DISPO ORGANISIEREN**     🔷 **EINKAUF BESTELLEN**
+        ↓                    ↓
+🔷 **LAGER PRÜFEN**           Bestellung durch Einkauf
+        ↓                    ↓
+Lagerstatus setzen      ┌────────────────────────────┐
+Rückmeldung an Dispo    │ Direktlieferung Händler?  │
+        ↓               └────────────────────────────┘
+        ↓                    ↓                ↓
+   INTERNER                JA               NEIN
+   TRANSPORT               ↓                 ↓
+        ↓           Einkauf setzt       Abstimmung
+Dispo setzt Termin    Liefertermin       mit Dispo
+        ↓           (mit Polier)            ↓
+        └──────────────┬────────────────────┘
+                       ↓
+                 🔷 **UNTERWEGS**
+                       ↓
+                 🔷 **GELIEFERT**
+                       ↓
+                 🔷 **ABGESCHLOSSEN**
+```
+
+Legende:
+
+* INTERN = Lieferung durch eigenen Transport
+* EXTERN = Bestellung beim Lieferanten
+* 🔷 **UNTERWEGS** wird gesetzt von:
+
+  * Dispo bei interner Lieferung
+  * Einkauf bei Direktlieferung durch Händler
